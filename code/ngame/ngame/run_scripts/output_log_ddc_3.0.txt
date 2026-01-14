@@ -1,0 +1,275 @@
+Using existing data for surrogate task!
+Num Labels:  253982
+Automatic initialization.
+
+Model parameters: Namespace(A=0.6, B=2.6, M=100, ann_method='hnswlib', ann_threads=12, arch='/home/bishals/ngame/ngame/run_scripts/STransformer.json', batch_size=512, batch_type='doc', beta=1.0, data_dir='/home/bishals/ngame/data', dataset='LF-DDC-69K', devices=['cuda:0'], efC=300, efS=300, embedding_dims=768, embeddings='fasttextB_embeddings_300d.npy', encoder_name='msmarco-distilbert-base-v4', eval_method='score_fusion', feature_indices=None, feature_type='sequential', freeze_encoder=False, get_only=['knn', 'clf', 'combined'], huge_dataset=False, inference_method=None, init='auto', keep_invalid=False, label_indices=None, label_padding_index=253982, last_epoch=0, lbl_feat_fname='lbl_input_ids.npy,lbl_attention_mask.npy', learning_rate=0.0002, loss='triplet_margin_ohnm', loss_agressive=True, loss_num_negatives=10, loss_num_positives=1, margin=0.3, max_length=32, metric='cosine', mode='train', model_dir='/home/bishals/ngame/models/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/siamese', model_fname='model', model_type='siamese', momentum=0.9, nbn_rel=False, network_type='siamese', normalize=True, num_centroids=1, num_epochs=12, num_labels=253982, num_nbrs=300, num_points=351653, num_workers=6, optim='AdamW', out_fname='out', padding_idx=0, pred_fname='predictions', result_dir='/home/bishals/ngame/results/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/siamese', sampling_asynchronous=True, sampling_curr_epochs=[10, 20, 25, 50, 75, 100, 125, 150, 200], sampling_init_cluster_size=1, sampling_refresh_interval=5, sampling_threads=8, sampling_type='implicit', save_intermediate=True, save_predictions=True, seed=80, share_weights=True, shuffle=True, surrogate_mapping='/home/bishals/ngame/data/LF-DDC-69K/siamesexml.STransformer/-1.80/surrogate_mapping.txt', surrogate_method=1, top_k=200, trn_feat_fname='trn_doc_input_ids.npy,trn_doc_attention_mask.npy', trn_filter_fname='filter_labels_train.txt', trn_label_fname='trn_X_Y.txt', tst_feat_fname='tst_doc_input_ids.npy,tst_doc_attention_mask.npy', tst_filter_fname='filter_labels_test.txt', tst_label_fname='tst_X_Y.txt', update_shortlist=False, use_amp=True, use_intermediate_for_shorty=False, use_pretrained_shortlist=False, val_feat_fname='tst_doc_input_ids.npy,tst_doc_attention_mask.npy', val_filter_fname='filter_labels_test.txt', val_label_fname='tst_X_Y.txt', validate=True, validate_after=1, vocabulary_dims=-1, vocabulary_dims_document=-1, vocabulary_dims_label=-1, warmup_steps=100, weight_decay=0.0)
+
+Net: SiameseXMLIS (Weights shared: True)
+(Encoder): Transform(
+  (transform): STransformer(
+    (transform): SentenceTransformer(
+      (0): Transformer({'max_seq_length': 512, 'do_lower_case': False}) with Transformer model: DistilBertModel 
+      (1): Pooling({'word_embedding_dimension': 768, 'pooling_mode_cls_token': False, 'pooling_mode_mean_tokens': True, 'pooling_mode_max_tokens': False, 'pooling_mode_mean_sqrt_len_tokens': False})
+    )
+  )
+)
+(Transform Doc): Transform(
+  (transform): Identity()
+) 
+(EncoderLabel): Transform(
+  (transform): STransformer(
+    (transform): SentenceTransformer(
+      (0): Transformer({'max_seq_length': 512, 'do_lower_case': False}) with Transformer model: DistilBertModel 
+      (1): Pooling({'word_embedding_dimension': 768, 'pooling_mode_cls_token': False, 'pooling_mode_mean_tokens': True, 'pooling_mode_max_tokens': False, 'pooling_mode_mean_sqrt_len_tokens': False})
+    )
+  )
+)
+(Transform Label): Transform(
+  (transform): Identity()
+) 
+
+Loading training data.
+data directory:  /home/bishals/ngame/data/LF-DDC-69K
+Shapes:  230052 253982
+Loading validation data.
+data directory:  /home/bishals/ngame/data/LF-DDC-69K
+Shapes:  253982 253982
+Epoch: 0, loss: 0.030635, time: 660.15 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 0
+P@1 (knn): (clf): 0.04,0.04,0.04,0.03,0.03, loss: NaN, time: 502.90 sec
+Epoch: 1, loss: 0.030022, time: 659.39 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 1
+P@1 (knn): (clf): 0.04,0.09,0.08,0.07,0.07, loss: NaN, time: 470.56 sec
+Epoch: 2, loss: 0.030025, time: 659.16 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 2
+P@1 (knn): (clf): 0.05,0.05,0.05,0.06,0.06, loss: NaN, time: 471.71 sec
+Epoch: 3, loss: 0.030023, time: 660.89 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 3
+Purging network checkpoint: checkpoint_net_1.pkl
+P@1 (knn): (clf): 0.08,0.07,0.07,0.07,0.06, loss: NaN, time: 517.64 sec
+Epoch: 4, loss: 0.030022, time: 660.39 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 4
+Purging network checkpoint: checkpoint_net_2.pkl
+P@1 (knn): (clf): 0.09,0.08,0.08,0.07,0.07, loss: NaN, time: 502.07 sec
+Epoch: 5, loss: 0.030021, time: 659.50 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 5
+Purging network checkpoint: checkpoint_net_3.pkl
+P@1 (knn): (clf): 0.10,0.11,0.09,0.09,0.09, loss: NaN, time: 465.03 sec
+Epoch: 6, loss: 0.030020, time: 660.38 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 6
+Purging network checkpoint: checkpoint_net_4.pkl
+P@1 (knn): (clf): 0.17,0.15,0.15,0.14,0.14, loss: NaN, time: 477.87 sec
+Epoch: 7, loss: 0.030018, time: 660.66 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 7
+Purging network checkpoint: checkpoint_net_5.pkl
+P@1 (knn): (clf): 0.16,0.18,0.17,0.16,0.15, loss: NaN, time: 464.72 sec
+Epoch: 8, loss: 0.030017, time: 659.29 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 8
+Purging network checkpoint: checkpoint_net_6.pkl
+P@1 (knn): (clf): 0.19,0.20,0.19,0.18,0.17, loss: NaN, time: 440.45 sec
+Epoch: 9, loss: 0.030007, time: 660.97 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 9
+Purging network checkpoint: checkpoint_net_7.pkl
+P@1 (knn): (clf): 0.20,0.20,0.18,0.17,0.15, loss: NaN, time: 384.07 sec
+Doubling cluster size at: 9 to 2.0
+Total clusters 2 Avg. Cluster size 175826.5
+Total clusters 4 Avg. Cluster size 87913.25
+Total clusters 8 Avg. Cluster size 43956.625
+Total clusters 16 Avg. Cluster size 21978.3125
+Total clusters 32 Avg. Cluster size 10989.15625
+Total clusters 64 Avg. Cluster size 5494.578125
+Total clusters 128 Avg. Cluster size 2747.2890625
+Total clusters 256 Avg. Cluster size 1373.64453125
+Total clusters 512 Avg. Cluster size 686.822265625
+Total clusters 1024 Avg. Cluster size 343.4111328125
+Total clusters 2048 Avg. Cluster size 171.70556640625
+Total clusters 4096 Avg. Cluster size 85.852783203125
+Total clusters 8192 Avg. Cluster size 42.9263916015625
+Total clusters 16384 Avg. Cluster size 21.46319580078125
+Total clusters 32768 Avg. Cluster size 10.731597900390625
+Total clusters 65536 Avg. Cluster size 5.3657989501953125
+Total clusters 131072 Avg. Cluster size 2.6828994750976562
+Total clusters 262144 Avg. Cluster size 1.3414497375488281
+Updated sampler in time: 1057.98 sec
+Epoch: 10, loss: 0.029947, time: 661.24 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 10
+Purging network checkpoint: checkpoint_net_8.pkl
+P@1 (knn): (clf): 0.31,0.25,0.20,0.17,0.16, loss: NaN, time: 375.49 sec
+Epoch: 11, loss: 0.029868, time: 660.29 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+data directory:  None
+SHAPES 253982.0 253982
+Model saved after epoch: 11
+Purging network checkpoint: checkpoint_net_9.pkl
+P@1 (knn): (clf): 0.25,0.27,0.24,0.22,0.20, loss: NaN, time: 371.86 sec
+Purging network checkpoint: checkpoint_net_10.pkl
+Training time: 7922.31 sec, Sampling time: 1057.98 sec, Shortlist time: 0.00 sec, Validation time: 5444.36 sec, Model size: 253.15 MB
+
+Saving model at: /home/bishals/ngame/models/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/siamese/model_network.pkl
+Num Labels:  253982
+offset:  1
+num_labels:  253982
+Loading intermediate representation.
+
+Model parameters: Namespace(A=0.6, B=2.6, M=100, ann_method='hnswlib', ann_threads=12, arch='/home/bishals/ngame/ngame/run_scripts/STransformer.json', batch_size=512, batch_type='doc', beta=0.5, data_dir='/home/bishals/ngame/data', dataset='LF-DDC-69K', devices=['cuda:0'], efC=300, efS=300, embedding_dims=768, embeddings='fasttextB_embeddings_300d.npy', encoder_name='msmarco-distilbert-base-v4', eval_method='score_fusion', feature_indices=None, feature_type='sequential', freeze_encoder=True, get_only=['knn', 'clf', 'combined'], huge_dataset=False, inference_method='dual_mips', init='intermediate', keep_invalid=False, label_indices=None, label_padding_index=253982, last_epoch=0, lbl_feat_fname='lbl_input_ids.npy,lbl_attention_mask.npy', learning_rate=0.001, loss='triplet_margin_ohnm', loss_agressive=True, loss_num_negatives=5, loss_num_positives=3, margin=0.2, max_length=32, metric='cosine', mode='train', model_dir='/home/bishals/ngame/models/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/extreme', model_fname='model', model_type='xc', momentum=0.9, nbn_rel=False, network_type='xc', normalize=True, num_centroids=1, num_epochs=12, num_labels=253982, num_nbrs=300, num_points=351653, num_workers=6, optim='Adam', out_fname='out', padding_idx=0, pred_fname='predictions', result_dir='/home/bishals/ngame/results/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/extreme', sampling_asynchronous=True, sampling_curr_epochs=[10, 15, 20, 25, 30, 35, 40], sampling_init_cluster_size=1, sampling_refresh_interval=5, sampling_threads=8, sampling_type='implicit', save_intermediate=False, save_predictions=True, seed=80, share_weights=True, shuffle=True, surrogate_mapping=None, surrogate_method=1, top_k=200, trn_feat_fname='trn_doc_input_ids.npy,trn_doc_attention_mask.npy', trn_filter_fname='filter_labels_train.txt', trn_label_fname='trn_X_Y.txt', tst_feat_fname='tst_doc_input_ids.npy,tst_doc_attention_mask.npy', tst_filter_fname='filter_labels_test.txt', tst_label_fname='tst_X_Y.txt', update_shortlist=False, use_amp=False, use_intermediate_for_shorty=False, use_pretrained_shortlist=False, val_feat_fname='tst_doc_input_ids.npy,tst_doc_attention_mask.npy', val_filter_fname='filter_labels_test.txt', val_label_fname='tst_X_Y.txt', validate=True, validate_after=25, vocabulary_dims=-1, vocabulary_dims_document=-1, vocabulary_dims_label=-1, warmup_steps=500, weight_decay=0.0)
+
+Net: (Encoder): Transform(
+  (transform): STransformer(
+    (transform): SentenceTransformer(
+      (0): Transformer({'max_seq_length': 512, 'do_lower_case': False}) with Transformer model: DistilBertModel 
+      (1): Pooling({'word_embedding_dimension': 768, 'pooling_mode_cls_token': False, 'pooling_mode_mean_tokens': True, 'pooling_mode_max_tokens': False, 'pooling_mode_mean_sqrt_len_tokens': False})
+    )
+  )
+)
+(Transform): Transform(
+  (transform): Dropout(p=0.5, inplace=False)
+)
+(Classifier): UNSSparseLinear(768, 253983, cuda:0, padding_idx=253982, sparse=True)
+
+Loading training data.
+data directory:  /home/bishals/ngame/data/LF-DDC-69K
+Shapes:  230052 253982
+data directory:  None
+REP DIM: 768
+Computing and reusing encoder representations to save computations.
+data directory:  None
+data directory:  None
+data directory:  /home/bishals/ngame/data/LF-DDC-69K
+Loading validation data.
+data directory:  /home/bishals/ngame/data/LF-DDC-69K
+Shapes:  253982 253982
+Epoch: 0, loss: 0.013426, time: 28.99 sec
+Getting val document embeddings
+data directory:  None
+Getting label embeddings
+SHAPES 253982.0 253982
+Model saved after epoch: 0
+P@1 (clf): (clf): 0.46,0.40,0.32,0.28,0.25, loss: NaN, time: 358.73 sec
+Epoch: 1, loss: 0.013486, time: 29.46 sec
+Epoch: 2, loss: 0.013429, time: 29.80 sec
+Epoch: 3, loss: 0.013334, time: 30.27 sec
+Epoch: 4, loss: 0.013210, time: 30.58 sec
+Epoch: 5, loss: 0.013084, time: 28.40 sec
+Epoch: 6, loss: 0.012970, time: 28.81 sec
+Epoch: 7, loss: 0.012872, time: 29.21 sec
+Epoch: 8, loss: 0.012793, time: 28.99 sec
+Epoch: 9, loss: 0.012723, time: 29.55 sec
+Doubling cluster size at: 9 to 2.0
+data directory:  None
+Total clusters 2 Avg. Cluster size 175826.5
+Total clusters 4 Avg. Cluster size 87913.25
+Total clusters 8 Avg. Cluster size 43956.625
+Total clusters 16 Avg. Cluster size 21978.3125
+Total clusters 32 Avg. Cluster size 10989.15625
+Total clusters 64 Avg. Cluster size 5494.578125
+Total clusters 128 Avg. Cluster size 2747.2890625
+Total clusters 256 Avg. Cluster size 1373.64453125
+Total clusters 512 Avg. Cluster size 686.822265625
+Total clusters 1024 Avg. Cluster size 343.4111328125
+Total clusters 2048 Avg. Cluster size 171.70556640625
+Total clusters 4096 Avg. Cluster size 85.852783203125
+Total clusters 8192 Avg. Cluster size 42.9263916015625
+Total clusters 16384 Avg. Cluster size 21.46319580078125
+Total clusters 32768 Avg. Cluster size 10.731597900390625
+Total clusters 65536 Avg. Cluster size 5.3657989501953125
+Total clusters 131072 Avg. Cluster size 2.6828994750976562
+Total clusters 262144 Avg. Cluster size 1.3414497375488281
+Updated sampler in time: 1065.13 sec
+Epoch: 10, loss: 0.012672, time: 28.71 sec
+Epoch: 11, loss: 0.012707, time: 29.46 sec
+data directory:  None
+Training ANNS..
+Training time: 352.24 sec, Sampling time: 1065.13 sec, Shortlist time: 1025.58 sec, Validation time: 358.73 sec, Model size: 2138.58 MB
+
+Saving model at: /home/bishals/ngame/models/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/extreme/model_network.pkl
+Num Labels:  253982
+offset:  1
+num_labels:  253982
+Loading intermediate representation.
+
+Model parameters: Namespace(A=0.6, B=2.6, M=100, ann_method='hnswlib', ann_threads=12, arch='/home/bishals/ngame/ngame/run_scripts/STransformer.json', batch_size=512, batch_type='doc', beta=0.5, data_dir='/home/bishals/ngame/data', dataset='LF-DDC-69K', devices=['cuda:0'], efC=300, efS=300, embedding_dims=768, embeddings='fasttextB_embeddings_300d.npy', encoder_name='msmarco-distilbert-base-v4', eval_method='score_fusion', feature_indices=None, feature_type='sequential', filter_map='filter_labels_test.txt', freeze_encoder=True, get_only=['knn', 'clf', 'combined'], huge_dataset=False, inference_method='dual_mips', init='intermediate', keep_invalid=False, label_indices=None, label_padding_index=253982, last_epoch=0, lbl_feat_fname='lbl_input_ids.npy,lbl_attention_mask.npy', learning_rate=0.001, loss='triplet_margin_ohnm', loss_agressive=True, loss_num_negatives=5, loss_num_positives=3, margin=0.2, max_length=32, metric='cosine', mode='predict', model_dir='/home/bishals/ngame/models/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/extreme', model_fname='model', model_type='xc', momentum=0.9, nbn_rel=False, network_type='xc', normalize=True, num_centroids=1, num_epochs=12, num_labels=253982, num_nbrs=300, num_points=351653, num_workers=6, optim='Adam', out_fname='out', padding_idx=0, pred_fname='tst_predictions', result_dir='/home/bishals/ngame/results/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/extreme', sampling_asynchronous=True, sampling_curr_epochs=[10, 15, 20, 25, 30, 35, 40], sampling_init_cluster_size=1, sampling_refresh_interval=5, sampling_threads=8, sampling_type='implicit', save_intermediate=False, save_predictions=True, seed=80, share_weights=True, shuffle=True, surrogate_mapping=None, surrogate_method=1, top_k=200, trn_feat_fname='trn_doc_input_ids.npy,trn_doc_attention_mask.npy', trn_filter_fname='filter_labels_train.txt', trn_label_fname='trn_X_Y.txt', tst_feat_fname='tst_doc_input_ids.npy,tst_doc_attention_mask.npy', tst_filter_fname='filter_labels_test.txt', tst_label_fname='tst_X_Y.txt', update_shortlist=False, use_amp=False, use_intermediate_for_shorty=False, use_pretrained_shortlist=False, val_feat_fname='tst_doc_input_ids.npy,tst_doc_attention_mask.npy', val_filter_fname='filter_labels_test.txt', val_label_fname='tst_X_Y.txt', validate=True, validate_after=25, vocabulary_dims=-1, vocabulary_dims_document=-1, vocabulary_dims_label=-1, warmup_steps=500, weight_decay=0.0)
+
+data directory:  /home/bishals/ngame/data/LF-DDC-69K
+Shapes:  253982 253982
+Getting test embeddings.
+data directory:  None
+Querying ANNS..
+SHAPES 253982.0 253983
+SHAPES 253982.0 253983
+Prediction time (total): 67.83 sec., Prediction time (per sample): 1.66 msec., P@k(%): (knn): 0.24,0.27,0.24,0.22,0.20 (clf): 0.84,0.66,0.60,0.55,0.52 (ens): 0.62,0.58,0.54,0.51,0.47 
+
+Saving model at: /home/bishals/ngame/models/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/extreme/model_network.pkl
+Num Labels:  253982
+offset:  1
+num_labels:  253982
+Loading intermediate representation.
+
+Model parameters: Namespace(A=0.6, B=2.6, M=100, ann_method='hnswlib', ann_threads=12, arch='/home/bishals/ngame/ngame/run_scripts/STransformer.json', batch_size=512, batch_type='doc', beta=0.5, data_dir='/home/bishals/ngame/data', dataset='LF-DDC-69K', devices=['cuda:0'], efC=300, efS=300, embedding_dims=768, embeddings='fasttextB_embeddings_300d.npy', encoder_name='msmarco-distilbert-base-v4', eval_method='score_fusion', feature_indices=None, feature_type='sequential', filter_map='filter_labels_train.txt', freeze_encoder=True, get_only=['knn', 'clf', 'combined'], huge_dataset=False, inference_method='dual_mips', init='intermediate', keep_invalid=False, label_indices=None, label_padding_index=253982, last_epoch=0, lbl_feat_fname='lbl_input_ids.npy,lbl_attention_mask.npy', learning_rate=0.001, loss='triplet_margin_ohnm', loss_agressive=True, loss_num_negatives=5, loss_num_positives=3, margin=0.2, max_length=32, metric='cosine', mode='predict', model_dir='/home/bishals/ngame/models/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/extreme', model_fname='model', model_type='xc', momentum=0.9, nbn_rel=False, network_type='xc', normalize=True, num_centroids=1, num_epochs=12, num_labels=253982, num_nbrs=300, num_points=351653, num_workers=6, optim='Adam', out_fname='out', padding_idx=0, pred_fname='trn_predictions', result_dir='/home/bishals/ngame/results/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/extreme', sampling_asynchronous=True, sampling_curr_epochs=[10, 15, 20, 25, 30, 35, 40], sampling_init_cluster_size=1, sampling_refresh_interval=5, sampling_threads=8, sampling_type='implicit', save_intermediate=False, save_predictions=True, seed=80, share_weights=True, shuffle=True, surrogate_mapping=None, surrogate_method=1, top_k=200, trn_feat_fname='trn_doc_input_ids.npy,trn_doc_attention_mask.npy', trn_filter_fname='filter_labels_train.txt', trn_label_fname='trn_X_Y.txt', tst_feat_fname='trn_doc_input_ids.npy,trn_doc_attention_mask.npy', tst_filter_fname='filter_labels_test.txt', tst_label_fname='trn_X_Y.txt', update_shortlist=False, use_amp=False, use_intermediate_for_shorty=False, use_pretrained_shortlist=False, val_feat_fname='tst_doc_input_ids.npy,tst_doc_attention_mask.npy', val_filter_fname='filter_labels_test.txt', val_label_fname='tst_X_Y.txt', validate=True, validate_after=25, vocabulary_dims=-1, vocabulary_dims_document=-1, vocabulary_dims_label=-1, warmup_steps=500, weight_decay=0.0)
+
+data directory:  /home/bishals/ngame/data/LF-DDC-69K
+Shapes:  230052 253982
+Getting test embeddings.
+data directory:  None
+Querying ANNS..
+SHAPES 253982.0 253983
+SHAPES 253982.0 253983
+Prediction time (total): 562.92 sec., Prediction time (per sample): 1.60 msec., P@k(%): (knn): 0.30,0.34,0.30,0.28,0.25 (clf): 4.70,2.77,1.98,1.56,1.29 (ens): 0.73,0.56,0.45,0.39,0.34 
+
+Saving model at: /home/bishals/ngame/models/NGAME/STransformer/LF-DDC-69K/v_ddc_3.0_80/extreme/model_network.pkl
